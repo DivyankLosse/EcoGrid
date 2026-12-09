@@ -7,18 +7,28 @@ except ImportError as e:
     raise ImportError("openenv-core>=0.2.0 is required for the server.") from e
 
 from fastapi import Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from models.schemas import GridAction
-from server.ecogrid_environment import ServerEcoGridEnv, ServerObservation
+from server.ecogrid_environment import EnvError, ServerEcoGridEnv, ServerObservation
 
 app = create_app(
     ServerEcoGridEnv,
     GridAction,
     ServerObservation,
     env_name="eco-grid-openenv",
-    max_concurrent_envs=10,
+    max_concurrent_envs=1,
 )
+
+CORS_ORIGINS = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "").split(",") if origin.strip()]
+if CORS_ORIGINS:
+    app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET", "POST"], allow_headers=["content-type"])
+
+
+@app.exception_handler(EnvError)
+async def env_error_handler(request: Request, exc: EnvError):
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
 
 @app.middleware("http")
@@ -61,7 +71,7 @@ def root():
 
 @app.get("/version", include_in_schema=False)
 def version():
-    return {"version": "1.1.0-stabilized"}
+    return {"version": "1.0.0"}
 
 
 def main():

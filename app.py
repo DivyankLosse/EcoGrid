@@ -127,7 +127,7 @@ with st.sidebar:
     st.markdown("""
         <div style='text-align: center; padding-bottom: 20px;'>
             <h2 style='margin: 0; color: #00f2fe; font-weight: 800; letter-spacing: -1px;'>⚡ CONTROL ROOM</h2>
-            <p style='color: #94a3b8; font-size: 0.85rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px;'>EcoGrid Intelligence Unit</p>
+            <p style='color: #94a3b8; font-size: var(--fs-sm); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px;'>EcoGrid Intelligence Unit</p>
         </div>
     """, unsafe_allow_html=True)
     
@@ -165,13 +165,13 @@ with st.sidebar:
     if not TRAINED_AVAILABLE:
         st.markdown("""
             <div style='background: rgba(255, 75, 75, 0.1); border: 1px solid rgba(255, 75, 75, 0.2); padding: 12px; border-radius: 10px; margin: 10px 0;'>
-                <p style='color: #ff4b4b; font-size: 0.85rem; margin: 0;'>⚠️ <b>AI weights missing.</b> LFS pull required for LoRA inference.</p>
+                <p style='color: #ff4b4b; font-size: var(--fs-sm); margin: 0;'>⚠️ <b>AI weights missing.</b> LFS pull required for LoRA inference.</p>
             </div>
         """, unsafe_allow_html=True)
     elif st.session_state.trained_fallback_used and not st.session_state.trained_runtime_ready:
         st.markdown("""
             <div style='background: rgba(255, 75, 75, 0.1); border: 1px solid rgba(255, 75, 75, 0.2); padding: 12px; border-radius: 10px; margin: 10px 0;'>
-                <p style='color: #ff4b4b; font-size: 0.85rem; margin: 0;'>🚨 <b>Runtime Error.</b> Falling back to heuristic baseline.</p>
+                <p style='color: #ff4b4b; font-size: var(--fs-sm); margin: 0;'>🚨 <b>Runtime Error.</b> Falling back to heuristic baseline.</p>
             </div>
         """, unsafe_allow_html=True)
     
@@ -195,20 +195,31 @@ with st.sidebar:
         st.session_state.trained_runtime_ready = False
         st.session_state.trained_fallback_used = False
 
-# ─── MAIN UI HEADER ───
+# ─── HERO ───
 st.markdown("""
-<div class="main-header">
-    <div class="header-badge">STABLE RELEASE v1.1.0</div>
-    <h1>🌍 EcoGrid <span class="highlight">Intelligence</span></h1>
-    <p>AI-Powered Sustainable Energy Grid Management</p>
-</div>
+<nav class="eg-nav">
+    <span class="eg-mark">EcoGrid</span>
+    <div class="eg-links">
+        <a href="https://github.com/DivyankLosse/EcoGrid" target="_blank" rel="noopener">Repo</a>
+        <a href="https://github.com/DivyankLosse/EcoGrid/blob/main/BLOG.md" target="_blank" rel="noopener">Write-up</a>
+        <a href="https://github.com/DivyankLosse/EcoGrid/blob/main/README.md#reproducible-benchmarks" target="_blank" rel="noopener">Benchmarks</a>
+    </div>
+</nav>
+<div class="eg-pre" aria-hidden="true"><span>EcoGrid</span></div>
+<section class="eg-hero">
+    <h1 class="eg-title eg-rise" style="--d: 0.95s">EcoGrid</h1>
+    <div class="eg-row">
+        <p class="eg-lede eg-rise" style="--d: 1.1s">A reinforcement-learning environment where an agent balances solar, wind, fossil power and a battery to meet demand. The hard task adds a carbon cap.</p>
+        <a class="eg-cta eg-rise" style="--d: 1.25s" href="https://github.com/DivyankLosse/EcoGrid/blob/main/README.md#reproducible-benchmarks" target="_blank" rel="noopener">See the benchmark numbers ↗</a>
+    </div>
+</section>
 """, unsafe_allow_html=True)
 
 if TRAINED_AVAILABLE and st.session_state.trained_runtime_ready:
     st.markdown("""
         <div style='background: rgba(0, 242, 96, 0.05); border: 1px solid rgba(0, 242, 96, 0.2); padding: 8px 15px; border-radius: 50px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;'>
             <div style='width: 8px; height: 8px; background: #00f260; border-radius: 50%; box-shadow: 0 0 10px #00f260;'></div>
-            <span style='color: #00f260; font-size: 0.85rem; font-weight: 600;'>TRAINED LORA ACTIVE</span>
+            <span style='color: #00f260; font-size: var(--fs-sm); font-weight: 600;'>TRAINED LORA ACTIVE</span>
         </div>
     """, unsafe_allow_html=True)
 
@@ -229,7 +240,7 @@ with col_live:
                 <span class="metric-label">Timestep Progress</span>
                 <div style='display: flex; align-items: baseline; gap: 10px;'>
                     <span class="metric-value">{state.time_step}</span>
-                    <span style="color:#94a3b8; font-size:1.1rem; font-weight: 500;">/ {ep_len}</span>
+                    <span style="color:#94a3b8; font-size: var(--fs-md); font-weight: 500;">/ {ep_len}</span>
                 </div>
                 <div style='width: 100%; height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; margin-top: 12px;'>
                     <div style='width: {progress_pct}%; height: 100%; background: linear-gradient(90deg, #00f2fe, #4facfe); border-radius: 2px; box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);'></div>
@@ -241,7 +252,7 @@ with col_live:
         fig = go.Figure(go.Indicator(
             mode = "gauge+number",
             value = state.battery_level * 100,
-            number = {'suffix': "%", 'font': {'color': COLOR_TEXT, 'size': 28, 'family': 'Outfit'}},
+            number = {'suffix': "%", 'font': {'color': COLOR_TEXT, 'size': 28, 'family': 'IBM Plex Sans'}},
             title = {'text': "Battery Charge State", 'font': {'size': 14, 'color': COLOR_MUTED}},
             gauge = {
                 'axis': {'range': [0, 100], 'tickwidth': 1, 'tickcolor': COLOR_GRID},
@@ -267,7 +278,7 @@ with col_live:
             height=200, margin=dict(l=10, r=10, t=10, b=20), barmode='group', showlegend=False,
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
             yaxis=dict(gridcolor=COLOR_GRID, showticklabels=False, zeroline=False),
-            xaxis=dict(tickfont=dict(color=COLOR_MUTED, size=11, family='Outfit'), zeroline=False),
+            xaxis=dict(tickfont=dict(color=COLOR_MUTED, size=12, family='IBM Plex Sans'), zeroline=False),
             font=dict(family='Inter')
         )
         st.plotly_chart(fig2, use_container_width=True, config={'displayModeBar': False})
@@ -291,7 +302,7 @@ with col_reward:
                 hovertemplate="Step %{x}<br>Reward: %{y:.2f}<extra></extra>"
             ))
             fig3.update_layout(
-                title=dict(text="CUMULATIVE STEP REWARD", font=dict(color=COLOR_MUTED, size=11, family='Outfit')),
+                title=dict(text="CUMULATIVE STEP REWARD", font=dict(color=COLOR_MUTED, size=12, family='IBM Plex Sans')),
                 height=190, margin=dict(l=10, r=10, t=35, b=10),
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                 xaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, zeroline=False),
@@ -307,9 +318,9 @@ with col_reward:
             fig4.add_trace(go.Scatter(x=df['step'], y=df['stability_score'], name='Grid', line=dict(color=COLOR_PURPLE, width=2), hovertemplate="%{y:.2f}"))
             
             fig4.update_layout(
-                title=dict(text="OBJECTIVE BREAKDOWN", font=dict(color=COLOR_MUTED, size=11, family='Outfit')),
+                title=dict(text="OBJECTIVE BREAKDOWN", font=dict(color=COLOR_MUTED, size=12, family='IBM Plex Sans')),
                 height=210, margin=dict(l=10, r=10, t=35, b=10),
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(color=COLOR_MUTED, size=10)),
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(color=COLOR_MUTED, size=12)),
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                 xaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, zeroline=False),
                 yaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, range=[0, 1.05], zeroline=False),
@@ -338,7 +349,7 @@ with col_emissions:
         fig5 = go.Figure(go.Indicator(
             mode = "gauge+number",
             value = max(0, current_budget),
-            number = {'valueformat': ".0f", 'font': {'color': COLOR_TEXT, 'size': 28, 'family': 'Outfit'}},
+            number = {'valueformat': ".0f", 'font': {'color': COLOR_TEXT, 'size': 28, 'family': 'IBM Plex Sans'}},
             title = {'text': f"Carbon Budget (kgCO2) {'STRICT' if is_strict else ''}", 'font': {'size': 14, 'color': COLOR_MUTED}},
             gauge = {
                 'axis': {'range': [0, max_budget], 'tickwidth': 1, 'tickcolor': COLOR_GRID},
@@ -354,7 +365,7 @@ with col_emissions:
         st.plotly_chart(fig5, use_container_width=True, config={'displayModeBar': False})
         
         # Training Convergence
-        st.markdown("<div style='font-size: 11px; color: #94a3b8; margin-top: 15px; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;'>🧠 GRPO Training Convergence</div>", unsafe_allow_html=True)
+        st.markdown("<div style='font-size: var(--fs-sm); color: #94a3b8; margin-top: 15px; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;'>🧠 GRPO Training Convergence</div>", unsafe_allow_html=True)
         curve_data = load_reward_curve()
         if not curve_data and os.path.exists("training_metrics.json"):
             with open("training_metrics.json", "r") as f:
@@ -371,8 +382,8 @@ with col_emissions:
             fig6.update_layout(
                 height=190, margin=dict(l=10, r=10, t=10, b=20),
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                xaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, title=dict(text="TRAINING STEPS", font=dict(size=10)), zeroline=False),
-                yaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, title=dict(text="REWARD", font=dict(size=10)), zeroline=False),
+                xaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, title=dict(text="TRAINING STEPS", font=dict(size=12)), zeroline=False),
+                yaxis=dict(gridcolor=COLOR_GRID, color=COLOR_MUTED, title=dict(text="REWARD", font=dict(size=12)), zeroline=False),
                 font=dict(family='Inter')
             )
             st.plotly_chart(fig6, use_container_width=True, config={'displayModeBar': False})
@@ -384,201 +395,108 @@ with col_emissions:
 
 st.markdown("""
 <div class="footer">
-    <div style="margin-bottom: 10px;">
-        <span style="background: rgba(0, 242, 254, 0.1); color: #00f2fe; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(0, 242, 254, 0.2);">RELIABILITY: 99.9%</span>
-        <span style="background: rgba(192, 132, 252, 0.1); color: #c084fc; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(192, 132, 252, 0.2); margin-left: 10px;">LATENCY: 12ms</span>
-    </div>
-    Built with <b>PyTorch</b> and <b>OpenEnv</b> for the Meta Hackathon.
+    Built with <b>PyTorch</b>, <b>TRL</b> and <b>OpenEnv</b>. Source on <a href="https://github.com/DivyankLosse/EcoGrid" target="_blank" rel="noopener">GitHub</a>.
 </div>
 """, unsafe_allow_html=True)
 
-# ─── GLOBAL STYLING (Rich Aesthetics & Glassmorphism) ───
+# ─── STYLING ───
 st.markdown("""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
-    
-    /* Global Overrides */
-    .stApp {
-        background: radial-gradient(circle at 0% 0%, rgba(0, 242, 254, 0.08), transparent 45%),
-                    radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.08), transparent 45%),
-                    #05080f;
-        color: #f8fafc;
-        font-family: 'Inter', sans-serif;
-    }
-    
-    /* Custom Header */
-    .main-header {
-        background: rgba(17, 24, 39, 0.4);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 24px;
-        padding: 2.5rem 2rem;
-        margin-top: 1rem;
-        margin-bottom: 2.5rem;
-        text-align: center;
-        box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
-    }
-    .header-badge {
-        display: inline-block;
-        background: rgba(0, 242, 254, 0.1);
-        color: #00f2fe;
-        font-family: 'Outfit', sans-serif;
-        font-size: 0.7rem;
-        font-weight: 800;
-        letter-spacing: 2px;
-        padding: 5px 15px;
-        border-radius: 50px;
-        border: 1px solid rgba(0, 242, 254, 0.3);
-        margin-bottom: 15px;
-    }
-    .main-header h1 {
-        margin: 0;
-        font-size: 3.5rem;
-        font-weight: 800;
-        font-family: 'Outfit', sans-serif;
-        letter-spacing: -1.5px;
-        line-height: 1;
-    }
-    .main-header .highlight {
-        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
-    }
-    .main-header p {
-        margin: 1rem 0 0 0;
-        color: #94a3b8;
-        font-size: 1.25rem;
-        font-weight: 400;
-        letter-spacing: 0.5px;
-    }
-    
-    /* Glassmorphism Panels */
-    [data-testid="stVerticalBlock"] > [style*="flex-direction: column;"] > [data-testid="stVerticalBlock"] {
-        background: rgba(15, 23, 42, 0.5) !important;
-        backdrop-filter: blur(16px) !important;
-        -webkit-backdrop-filter: blur(16px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: 24px !important;
-        padding: 1.8rem !important;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    [data-testid="stVerticalBlock"] > [style*="flex-direction: column;"] > [data-testid="stVerticalBlock"]:hover {
-        border-color: rgba(0, 242, 254, 0.3) !important;
-        box-shadow: 0 12px 40px -5px rgba(0, 0, 0, 0.6) !important;
-        transform: translateY(-4px);
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+    :root {
+        --ink: #0c1016;
+        --paper: #131923;
+        --text: #e9edf2;
+        --muted: #8d97a6;
+        --line: rgba(255, 255, 255, 0.09);
+        --accent: #b6f36b;
+        --serif: 'Fraunces', Georgia, serif;
+        --sans: 'IBM Plex Sans', system-ui, sans-serif;
+        --fs-xl: clamp(3.5rem, 11vw, 9rem);
+        --fs-lg: clamp(1.4rem, 2.6vw, 2.1rem);
+        --fs-md: 1rem;
+        --fs-sm: 0.8125rem;
+        --hero-bg: var(--ink);
     }
 
-    .panel-title {
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.4rem;
-        font-weight: 700;
-        color: #f8fafc;
-        margin-bottom: 0.4rem;
+    .stApp { background: var(--ink); color: var(--text); font-family: var(--sans); }
+    .stApp h1, .stApp h2, .stApp h3 { font-family: var(--serif); font-weight: 400; color: var(--text); }
+    .stApp a:focus-visible, .stButton > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .eg-nav {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 1.1rem 0; border-bottom: 1px solid var(--line);
     }
-    .panel-subtitle {
-        font-size: 0.85rem;
-        color: #64748b;
-        margin-bottom: 1.5rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 600;
+    .eg-mark { font-family: var(--serif); font-size: var(--fs-lg); color: var(--text); }
+    .eg-links { display: flex; gap: 1.75rem; }
+    .eg-links a, .eg-cta { font-size: var(--fs-sm); color: var(--muted); text-decoration: none; letter-spacing: 0.02em; }
+    .eg-links a:hover { color: var(--text); }
+
+    [data-testid="stHeader"] { background: var(--ink); }
+    .eg-hero {
+        width: 100%; min-height: 78vh; padding: 3rem 0 2.5rem; box-sizing: border-box;
+        background: var(--hero-bg);
+        display: flex; flex-direction: column; justify-content: space-between; gap: 3rem;
     }
-    
-    /* Metric Cards */
-    .metric-card {
-        background: linear-gradient(145deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 20px;
-        border-radius: 18px;
-        margin-bottom: 20px;
-        position: relative;
-        overflow: hidden;
+    .stApp .eg-title { margin: 0; font-size: var(--fs-xl); line-height: 0.92; letter-spacing: -0.03em; white-space: nowrap; }
+    .eg-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+    .eg-lede { margin: 0; max-width: 32ch; font-size: var(--fs-lg); line-height: 1.35; color: var(--muted); }
+    .stApp .eg-cta, .stApp .eg-cta:hover, .stApp .eg-cta:visited {
+        color: var(--ink); background: var(--accent); padding: 0.85rem 1.2rem; border-radius: 2px;
+        font-weight: 600; text-decoration: none; font-size: var(--fs-sm); white-space: nowrap;
     }
-    .metric-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
-        transform: translateX(-100%);
-        transition: 0.5s;
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span { color: var(--text); }
+
+    .eg-pre {
+        position: fixed; inset: 0; z-index: 9999; background: var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--serif); font-size: var(--fs-lg); color: var(--text);
+        animation: egPre 0.9s ease forwards;
     }
-    .metric-card:hover::before {
-        transform: translateX(100%);
+    @keyframes egPre { 0%, 65% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+    .eg-rise { opacity: 0; transform: translateY(24px); animation: egRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.9s) forwards; }
+    @keyframes egRise { to { opacity: 1; transform: none; } }
+
+    [data-testid="stVerticalBlock"] > [style*="flex-direction: column;"] > [data-testid="stVerticalBlock"] {
+        background: var(--paper) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 8px !important;
+        padding: 1.5rem !important;
     }
-    .metric-label {
-        color: #64748b;
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        margin-bottom: 8px;
-        display: block;
-    }
-    .metric-value {
-        color: #ffffff;
-        font-family: 'Outfit', sans-serif;
-        font-size: 2.8rem;
-        font-weight: 800;
-        line-height: 1;
-        text-shadow: 0 0 20px rgba(255,255,255,0.1);
-    }
-    
-    /* Sidebar customization */
-    [data-testid="stSidebar"] {
-        background: #070b14 !important;
-        border-right: 1px solid rgba(255,255,255,0.05);
-    }
-    [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
-        gap: 0.5rem !important;
-    }
-    
-    /* Premium Buttons */
+
+    .panel-title { font-family: var(--serif); font-size: var(--fs-md); font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+    .panel-subtitle { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+    .metric-card { border: 1px solid var(--line); padding: 1.1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .metric-label { color: var(--muted); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
+    .metric-value { color: var(--text); font-family: var(--serif); font-size: var(--fs-lg); line-height: 1; }
+
+    [data-testid="stSidebar"] { background: var(--paper) !important; border-right: 1px solid var(--line); }
     .stButton > button {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #f8fafc;
-        border-radius: 12px;
-        font-family: 'Outfit', sans-serif;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: 0.8rem;
-        padding: 0.75rem 1rem;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: transparent; border: 1px solid var(--line); color: var(--text);
+        border-radius: 4px; font-family: var(--sans); font-weight: 500;
+        font-size: var(--fs-sm); padding: 0.7rem 1rem;
     }
-    .stButton > button:hover {
-        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-        border-color: transparent;
-        box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-        transform: scale(1.02);
-        color: #000;
+    .stButton > button:hover { border-color: var(--accent); color: var(--accent); }
+    div[data-baseweb="select"] > div, input[type="text"] { background-color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 4px !important; }
+    [data-testid="stMarkdownContainer"] p { font-size: var(--fs-md); line-height: 1.6; }
+
+    .footer { padding: 3rem 0 2rem; color: var(--muted); font-size: var(--fs-sm); border-top: 1px solid var(--line); margin-top: 4rem; }
+    .footer b { color: var(--text); font-weight: 500; }
+    .footer a { color: var(--muted); }
+
+    @media (max-width: 768px) {
+        .eg-links { gap: 1rem; }
+        .eg-hero { min-height: 70vh; padding: 2.5rem 0 2rem; }
+        .stApp .eg-title { white-space: normal; }
+        .eg-row { flex-direction: column; align-items: stretch; }
+        .eg-lede { max-width: none; }
+        .eg-cta { text-align: center; }
     }
-    
-    /* Inputs & Radio */
-    div[data-baseweb="select"] > div, input[type="text"] {
-        background-color: rgba(0,0,0,0.3) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
-        border-radius: 10px !important;
-    }
-    [data-testid="stMarkdownContainer"] p {
-        font-size: 0.95rem;
-        line-height: 1.6;
-    }
-    
-    /* Footer */
-    .footer {
-        text-align: center;
-        padding: 4rem 0 2rem 0;
-        color: #475569;
-        font-size: 0.9rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        margin-top: 5rem;
-    }
-    .footer b {
-        color: #94a3b8;
+
+    @media (prefers-reduced-motion: reduce) {
+        .eg-pre { display: none; }
+        .eg-rise { opacity: 1; transform: none; animation: none; }
     }
     </style>
 """, unsafe_allow_html=True)
